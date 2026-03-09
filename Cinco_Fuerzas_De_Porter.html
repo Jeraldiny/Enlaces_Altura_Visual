@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>5 Fuerzas de Porter – Altura Visual</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: white; min-height: 100vh; padding: 32px 16px; }
+  h1 { text-align: center; font-size: 26px; font-weight: 800; color: #a78bfa; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 13px; margin: 6px 0 4px; }
+  .hint { text-align: center; color: #475569; font-size: 12px; margin-bottom: 32px; }
+
+  .layout { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 680px; margin: 0 auto; }
+  .mid-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .bot-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+  .card {
+    background: #1e1e2e; border: 2px solid; border-radius: 14px;
+    padding: 14px 18px; cursor: pointer; transition: all 0.3s;
+    min-width: 150px; text-align: center;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .icon { font-size: 26px; }
+  .card .fname { font-size: 12px; font-weight: 700; margin-top: 6px; line-height: 1.4; }
+  .card .nivel-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-top: 6px; display: inline-block; }
+
+  .center-box {
+    background: #1e1e2e; border: 2px solid #a78bfa;
+    border-radius: 16px; padding: 18px 22px; text-align: center; min-width: 130px;
+  }
+  .center-box .icon { font-size: 28px; }
+  .center-box .name { color: #a78bfa; font-weight: 800; font-size: 13px; margin-top: 6px; }
+
+  .detalle {
+    max-width: 680px; margin: 28px auto 0;
+    background: #1e1e2e; border-radius: 20px; padding: 28px;
+    display: none; border: 2px solid transparent;
+  }
+  .detalle-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+  .detalle h2 { font-size: 17px; }
+  .detalle .desc { color: #94a3b8; font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+  .item { border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .item .tipo { font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .item p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+  .op { background: #064e3b44; border: 1px solid #10B98155; }
+  .op .tipo { color: #6ee7b7; }
+  .am { background: #4c051944; border: 1px solid #f43f5e55; }
+  .am .tipo { color: #fda4af; }
+
+  footer { text-align: center; color: #475569; font-size: 11px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<h1>ALTURA VISUAL</h1>
+<p class="subtitle">5 Fuerzas de Porter – Análisis Competitivo</p>
+<p class="hint">Haz clic en cada fuerza para ver el análisis</p>
+
+<div class="layout">
+  <div id="f0"></div>
+  <div class="mid-row">
+    <div id="f1"></div>
+    <div class="center-box">
+      <div class="icon">🎬</div>
+      <div class="name">ALTURA<br>VISUAL</div>
+    </div>
+    <div id="f2"></div>
+  </div>
+  <div class="bot-row">
+    <div id="f3"></div>
+    <div id="f4"></div>
+  </div>
+</div>
+
+<div class="detalle" id="detalle"></div>
+<footer>Tuluá, Valle del Cauca, Colombia · Altura Visual</footer>
+
+<script>
+const fuerzas = [
+  {
+    nombre: "Rivalidad entre competidores", icon: "⚔️", color: "#7C3AED", nivel: "Media", nivelColor: "#F59E0B",
+    desc: "En Tuluá y el suroccidente colombiano el sector audiovisual aún es emergente, por lo que la rivalidad directa es moderada. Sin embargo, productoras de Cali y Bogotá pueden competir por proyectos regionales.",
+    items: [
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Existen productoras consolidadas en Cali con mayor experiencia, equipos y presupuesto que pueden captar clientes regionales." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "El mercado audiovisual local en Tuluá es pequeño, lo que limita la cantidad de clientes disponibles y aumenta la competencia por cada proyecto." },
+      { tipo: "op", label: "✅ Ventaja", texto: "Altura Visual tiene un enfoque narrativo regional único que productoras externas no pueden replicar fácilmente con la misma autenticidad." },
+      { tipo: "op", label: "✅ Ventaja", texto: "Al ser una de las pocas productoras locales de Tuluá, tiene la oportunidad de posicionarse como referente antes de que lleguen más competidores." }
+    ]
+  },
+  {
+    nombre: "Amenaza de nuevos competidores", icon: "🚪", color: "#0EA5E9", nivel: "Alta", nivelColor: "#F43F5E",
+    desc: "Las barreras de entrada al sector audiovisual son bajas gracias a la tecnología accesible. Cualquier persona con un smartphone y conocimientos básicos puede comenzar una productora.",
+    items: [
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La facilidad de acceso a equipos y software gratuito permite que nuevos competidores entren al mercado con poca inversión inicial." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Estudiantes universitarios de comunicación o diseño pueden ofrecer servicios similares a menor precio." },
+      { tipo: "op", label: "✅ Ventaja", texto: "Construir un sello visual y narrativo propio hace que Altura Visual sea difícil de imitar, creando una barrera competitiva basada en identidad." },
+      { tipo: "op", label: "✅ Ventaja", texto: "Las alianzas con instituciones culturales y educativas generan fidelidad y reconocimiento que los nuevos competidores tardarán en construir." }
+    ]
+  },
+  {
+    nombre: "Amenaza de productos sustitutos", icon: "🔄", color: "#F59E0B", nivel: "Alta", nivelColor: "#F43F5E",
+    desc: "Existen múltiples alternativas que pueden reemplazar los servicios de una productora, especialmente con el avance de herramientas de inteligencia artificial.",
+    items: [
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Las herramientas de IA para generación de video (Sora, Runway) permiten crear contenido audiovisual sin contratar una productora." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Empresas y clientes pueden optar por grabar su propio contenido con smartphones de alta calidad." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Plataformas como Canva o Adobe Express permiten crear piezas audiovisuales básicas sin conocimientos técnicos." },
+      { tipo: "op", label: "✅ Ventaja", texto: "La calidad narrativa y la autenticidad de una producción profesional son difíciles de replicar con herramientas automáticas o caseras." }
+    ]
+  },
+  {
+    nombre: "Poder de negociación de proveedores", icon: "🤝", color: "#10B981", nivel: "Media", nivelColor: "#F59E0B",
+    desc: "Los proveedores de equipos, software y servicios técnicos tienen un poder moderado. Hay opciones gratuitas para iniciar, pero a medida que la productora crezca necesitará equipos especializados.",
+    items: [
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Los proveedores de equipos profesionales (cámaras, drones, iluminación) tienen precios altos y poca flexibilidad para empresas pequeñas." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "El alquiler de locaciones, actores o músicos puede encarecer los proyectos si los proveedores locales son escasos." },
+      { tipo: "op", label: "✅ Ventaja", texto: "La existencia de software gratuito como DaVinci Resolve reduce la dependencia de proveedores de tecnología costosos." },
+      { tipo: "op", label: "✅ Ventaja", texto: "Las alianzas con instituciones educativas pueden facilitar el acceso a equipos y locaciones a bajo costo." }
+    ]
+  },
+  {
+    nombre: "Poder de negociación de clientes", icon: "👤", color: "#F43F5E", nivel: "Alta", nivelColor: "#F43F5E",
+    desc: "Los clientes tienen un poder alto, especialmente al inicio, ya que Altura Visual aún no tiene un portafolio consolidado.",
+    items: [
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Sin un portafolio de proyectos previos, los clientes tienen mayor poder para negociar precios bajos o exigir condiciones difíciles." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Los clientes pueden comparar fácilmente entre productoras locales y freelancers que ofrezcan precios más bajos." },
+      { tipo: "op", label: "✅ Ventaja", texto: "A medida que Altura Visual construya su reputación, los clientes que busquen ese estilo específico tendrán menos poder de negociación." },
+      { tipo: "op", label: "✅ Ventaja", texto: "Enfocarse en un nicho narrativo regional hace que la productora sea la opción más auténtica para ese tipo de contenido." }
+    ]
+  }
+];
+
+let activo = null;
+
+fuerzas.forEach((f, i) => {
+  const el = document.getElementById('f' + i);
+  el.innerHTML = `
+    <div class="card" id="card${i}" style="border-color:${f.color}44" onclick="seleccionar(${i})">
+      <div class="icon">${f.icon}</div>
+      <div class="fname" style="color:${f.color}">${f.nombre}</div>
+      <span class="nivel-badge" style="background:${f.nivelColor}33;color:${f.nivelColor}">Nivel: ${f.nivel}</span>
+    </div>
+  `;
+});
+
+function seleccionar(i) {
+  const f = fuerzas[i];
+  const det = document.getElementById('detalle');
+  if (activo === i) {
+    activo = null;
+    det.style.display = 'none';
+    resetCard(i, f);
+    return;
+  }
+  if (activo !== null) resetCard(activo, fuerzas[activo]);
+  activo = i;
+  const card = document.getElementById('card' + i);
+  card.style.background = f.color + '22';
+  card.style.borderColor = f.color;
+  card.style.boxShadow = `0 0 20px ${f.color}44`;
+
+  det.style.display = 'block';
+  det.style.borderColor = f.color + '44';
+  det.innerHTML = `
+    <div class="detalle-header">
+      <h2 style="color:${f.color}">${f.icon} ${f.nombre}</h2>
+      <span class="nivel-badge" style="background:${f.nivelColor}33;color:${f.nivelColor}">Nivel: ${f.nivel}</span>
+    </div>
+    <p class="desc">${f.desc}</p>
+    ${f.items.map(it => `
+      <div class="item ${it.tipo}">
+        <span class="tipo">${it.label}</span>
+        <p>${it.texto}</p>
+      </div>
+    `).join('')}
+  `;
+}
+
+function resetCard(i, f) {
+  const card = document.getElementById('card' + i);
+  card.style.background = '#1e1e2e';
+  card.style.borderColor = f.color + '44';
+  card.style.boxShadow = 'none';
+}
+</script>
+</body>
+</html>

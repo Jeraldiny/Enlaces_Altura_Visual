@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Análisis PESTEL – Altura Visual</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: white; min-height: 100vh; padding: 32px 16px; }
+  h1 { text-align: center; font-size: 26px; font-weight: 800; color: #a78bfa; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 13px; margin: 6px 0 4px; }
+  .hint { text-align: center; color: #475569; font-size: 12px; margin-bottom: 32px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 700px; margin: 0 auto; }
+  .card {
+    background: #1e1e2e; border-radius: 16px; padding: 20px 28px;
+    cursor: pointer; transition: all 0.3s; min-width: 160px; text-align: center;
+    border: 2px solid transparent;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .icon { font-size: 32px; }
+  .card .letra { font-size: 28px; font-weight: 900; margin-top: 4px; }
+  .card .fname { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+  .detalle {
+    max-width: 680px; margin: 28px auto 0;
+    background: #1e1e2e; border-radius: 20px; padding: 28px;
+    display: none;
+  }
+  .detalle h2 { font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .item { border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .item .tipo { font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px; }
+  .item p { font-size: 14px; color: #cbd5e1; line-height: 1.6; }
+  .op { background: #064e3b44; border: 1px solid #10B98155; }
+  .op .tipo { color: #6ee7b7; }
+  .am { background: #4c051944; border: 1px solid #f43f5e55; }
+  .am .tipo { color: #fda4af; }
+  footer { text-align: center; color: #475569; font-size: 11px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<h1>ALTURA VISUAL</h1>
+<p class="subtitle">Análisis PESTEL – Entorno Externo</p>
+<p class="hint">Haz clic en cada factor para ver el análisis</p>
+
+<div class="grid" id="grid"></div>
+<div class="detalle" id="detalle"></div>
+
+<footer>Tuluá, Valle del Cauca, Colombia · Altura Visual</footer>
+
+<script>
+const factores = [
+  {
+    letra: "P", nombre: "Político", icon: "🏛️", color: "#7C3AED",
+    items: [
+      { tipo: "op", label: "✅ Oportunidad", texto: "El Ministerio de Cultura de Colombia financia proyectos audiovisuales y culturales a través de convocatorias como las del Fondo para el Desarrollo Cinematográfico (FDC)." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "Las alcaldías municipales y gobernaciones del Valle del Cauca suelen apoyar iniciativas culturales y artísticas locales con recursos públicos." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La inestabilidad política y los cambios de gobierno pueden afectar la continuidad de políticas de apoyo al sector cultural y audiovisual." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La burocracia en los procesos de postulación a convocatorias públicas puede dificultar el acceso a financiamiento para una productora nueva." }
+    ]
+  },
+  {
+    letra: "E", nombre: "Económico", icon: "💰", color: "#0EA5E9",
+    items: [
+      { tipo: "op", label: "✅ Oportunidad", texto: "El crecimiento del consumo de contenido digital en Colombia genera demanda de producciones audiovisuales locales y regionales." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "Herramientas de producción y edición como DaVinci Resolve o plataformas de distribución como YouTube son gratuitas, reduciendo los costos iniciales." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La inflación y el alto costo de equipos audiovisuales profesionales puede limitar la capacidad técnica de la productora en sus inicios." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La competencia con productoras ya establecidas de Cali o Bogotá, con mayor presupuesto, puede dificultar la captación de clientes." }
+    ]
+  },
+  {
+    letra: "S", nombre: "Social", icon: "👥", color: "#F59E0B",
+    items: [
+      { tipo: "op", label: "✅ Oportunidad", texto: "Existe un creciente orgullo e interés por la identidad cultural regional en el suroccidente colombiano, lo que favorece producciones que cuenten historias locales." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "Las nuevas generaciones consumen masivamente contenido audiovisual en plataformas digitales, ampliando el público potencial de Altura Visual." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "La comunidad universitaria de Tuluá representa un público activo y abierto a consumir y apoyar propuestas audiovisuales innovadoras y locales." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La preferencia del público por contenido internacional de grandes plataformas como Netflix puede reducir el interés en producciones locales emergentes." }
+    ]
+  },
+  {
+    letra: "T", nombre: "Tecnológico", icon: "💻", color: "#10B981",
+    items: [
+      { tipo: "op", label: "✅ Oportunidad", texto: "El avance de la inteligencia artificial aplicada a la edición y posproducción de video permite producir contenido de alta calidad con menor costo." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "Las redes sociales (Instagram, TikTok, YouTube) funcionan como canales de distribución gratuitos que permiten llegar a audiencias masivas." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "La democratización de equipos de grabación, incluyendo cámaras de alta resolución en smartphones, facilita la producción sin equipos costosos." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "La rápida evolución tecnológica exige actualización constante en herramientas y equipos, lo que puede representar un desafío económico." }
+    ]
+  },
+  {
+    letra: "E", nombre: "Ecológico", icon: "🌿", color: "#84CC16",
+    items: [
+      { tipo: "op", label: "✅ Oportunidad", texto: "La producción audiovisual digital tiene una huella de carbono menor comparada con otras industrias, facilitando una imagen de empresa sostenible." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "El interés social por el medio ambiente abre la posibilidad de producir contenidos documentales sobre el entorno natural del suroccidente colombiano." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Los rodajes en exteriores pueden verse afectados por fenómenos climáticos como lluvias intensas propias del Valle del Cauca." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "El consumo energético de equipos de edición y renderizado puede incrementar los costos operativos a medida que la productora crece." }
+    ]
+  },
+  {
+    letra: "L", nombre: "Legal", icon: "⚖️", color: "#F43F5E",
+    items: [
+      { tipo: "op", label: "✅ Oportunidad", texto: "Colombia cuenta con la Ley de Cine (Ley 814 de 2003) que incentiva la producción audiovisual nacional con beneficios tributarios." },
+      { tipo: "op", label: "✅ Oportunidad", texto: "Formalizar la empresa permite acceder a contratos, licitaciones públicas y convocatorias de financiamiento exclusivas para personas jurídicas." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Las leyes de derechos de autor exigen que todo el contenido producido tenga licencias adecuadas para evitar sanciones legales." },
+      { tipo: "am", label: "⚠️ Amenaza", texto: "Los trámites de constitución legal (RUT, Cámara de Comercio, registro de marca) representan costos y procesos que deben gestionarse desde el inicio." }
+    ]
+  }
+];
+
+let activo = null;
+const grid = document.getElementById('grid');
+const detalle = document.getElementById('detalle');
+
+factores.forEach((f, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.borderColor = f.color + '44';
+  card.innerHTML = `
+    <div class="icon">${f.icon}</div>
+    <div class="letra" style="color:${f.color}">${f.letra}</div>
+    <div class="fname">${f.nombre}</div>
+  `;
+  card.addEventListener('click', () => {
+    if (activo === i) {
+      activo = null;
+      detalle.style.display = 'none';
+      card.style.background = '#1e1e2e';
+      card.style.borderColor = f.color + '44';
+      card.style.boxShadow = 'none';
+    } else {
+      // reset all
+      document.querySelectorAll('.card').forEach((c, j) => {
+        c.style.background = '#1e1e2e';
+        c.style.borderColor = factores[j].color + '44';
+        c.style.boxShadow = 'none';
+      });
+      activo = i;
+      card.style.background = f.color + '22';
+      card.style.borderColor = f.color;
+      card.style.boxShadow = `0 0 24px ${f.color}66`;
+
+      detalle.style.display = 'block';
+      detalle.style.borderColor = f.color + '44';
+      detalle.innerHTML = `
+        <h2 style="color:${f.color}">${f.icon} Factor ${f.nombre}</h2>
+        ${f.items.map(item => `
+          <div class="item ${item.tipo}">
+            <span class="tipo">${item.label}</span>
+            <p>${item.texto}</p>
+          </div>
+        `).join('')}
+      `;
+    }
+  });
+  grid.appendChild(card);
+});
+</script>
+</body>
+</html>

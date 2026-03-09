@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Business Model Canvas – Altura Visual</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: white; min-height: 100vh; padding: 24px 16px; }
+  h1 { text-align: center; font-size: 24px; font-weight: 800; color: #a78bfa; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 13px; margin: 6px 0 24px; }
+
+  .canvas { display: grid; gap: 10px; max-width: 1100px; margin: 0 auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .block {
+    background: #1e1e2e; border-radius: 14px; padding: 16px;
+    border: 2px solid; transition: all 0.3s; cursor: pointer;
+  }
+  .block:hover { transform: translateY(-2px); }
+  .block.active { box-shadow: 0 0 20px; }
+
+  .block h3 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .block ul { list-style: none; padding: 0; }
+  .block ul li { font-size: 12px; color: #cbd5e1; line-height: 1.7; padding-left: 12px; position: relative; }
+  .block ul li::before { content: "•"; position: absolute; left: 0; color: inherit; opacity: 0.6; }
+
+  /* Grid placement */
+  .socios       { grid-column: 1; grid-row: 1 / 3; }
+  .actividades  { grid-column: 2; grid-row: 1; }
+  .propuesta    { grid-column: 3; grid-row: 1 / 3; }
+  .relaciones   { grid-column: 4; grid-row: 1; }
+  .segmentos    { grid-column: 5; grid-row: 1 / 3; }
+  .recursos     { grid-column: 2; grid-row: 2; }
+  .canales      { grid-column: 4; grid-row: 2; }
+  .costos       { grid-column: 1 / 4; grid-row: 3; }
+  .ingresos     { grid-column: 4 / 6; grid-row: 3; }
+
+  footer { text-align: center; color: #475569; font-size: 11px; margin-top: 28px; }
+
+  @media (max-width: 700px) {
+    .canvas { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .socios, .actividades, .propuesta, .relaciones, .segmentos,
+    .recursos, .canales, .costos, .ingresos {
+      grid-column: auto; grid-row: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>ALTURA VISUAL</h1>
+<p class="subtitle">Business Model Canvas</p>
+
+<div class="canvas" id="canvas"></div>
+<footer>Tuluá, Valle del Cauca, Colombia · Altura Visual</footer>
+
+<script>
+const bloques = [
+  {
+    key: "socios", titulo: "🤝 Socios Clave", color: "#7C3AED",
+    items: [
+      "Instituciones culturales del Valle del Cauca",
+      "Universidades y colegios de Tuluá",
+      "Alcaldía municipal y Gobernación",
+      "Músicos y artistas locales",
+      "Proveedores de equipos audiovisuales",
+      "Plataformas de distribución digital"
+    ]
+  },
+  {
+    key: "actividades", titulo: "⚙️ Actividades Clave", color: "#0EA5E9",
+    items: [
+      "Producción y dirección audiovisual",
+      "Escritura de guiones y narrativas",
+      "Edición y postproducción de video",
+      "Gestión de redes sociales y marketing",
+      "Búsqueda de financiamiento y convocatorias",
+      "Capacitación continua del equipo"
+    ]
+  },
+  {
+    key: "propuesta", titulo: "💎 Propuesta de Valor", color: "#F59E0B",
+    items: [
+      "Producciones con sello narrativo regional único",
+      "Contenido que conecta emocionalmente con la audiencia",
+      "Historias reales y ficticias del suroccidente colombiano",
+      "Calidad técnica accesible para clientes locales",
+      "Identidad visual propia y diferenciada",
+      "Precios competitivos para el mercado regional"
+    ]
+  },
+  {
+    key: "relaciones", titulo: "❤️ Relaciones con Clientes", color: "#F43F5E",
+    items: [
+      "Atención personalizada por proyecto",
+      "Seguimiento postventa y retroalimentación",
+      "Comunidad en redes sociales activa",
+      "Alianzas a largo plazo con instituciones",
+      "Transparencia en procesos creativos"
+    ]
+  },
+  {
+    key: "segmentos", titulo: "👥 Segmentos de Clientes", color: "#10B981",
+    items: [
+      "Instituciones educativas de Tuluá y región",
+      "Entidades culturales y artísticas locales",
+      "Empresas y emprendimientos del Valle",
+      "Alcaldías y entidades gubernamentales",
+      "Comunidad universitaria",
+      "Audiencia general del suroccidente colombiano"
+    ]
+  },
+  {
+    key: "recursos", titulo: "🔧 Recursos Clave", color: "#8B5CF6",
+    items: [
+      "Equipo humano: Andrea, Jeral y Diego",
+      "Equipos de grabación y edición",
+      "Software: DaVinci Resolve, Premiere Pro",
+      "Redes sociales y canal de YouTube",
+      "Conocimiento narrativo y cultural regional",
+      "Red de contactos y alianzas institucionales"
+    ]
+  },
+  {
+    key: "canales", titulo: "📡 Canales", color: "#06B6D4",
+    items: [
+      "Redes sociales (Instagram, TikTok, YouTube)",
+      "Plataformas de streaming y distribución digital",
+      "Voz a voz y referidos",
+      "Alianzas con instituciones educativas",
+      "Festivales y eventos culturales regionales",
+      "Sitio web corporativo"
+    ]
+  },
+  {
+    key: "costos", titulo: "💸 Estructura de Costos", color: "#64748b",
+    items: [
+      "Alquiler o compra de equipos audiovisuales",
+      "Software de edición y herramientas digitales",
+      "Transporte y logística en rodajes",
+      "Pago a actores, músicos o extras por proyecto",
+      "Trámites legales: RUT, Cámara de Comercio, registro de marca",
+      "Marketing y promoción digital",
+      "Capacitación y formación del equipo"
+    ]
+  },
+  {
+    key: "ingresos", titulo: "💰 Fuentes de Ingresos", color: "#22C55E",
+    items: [
+      "Producción de videos corporativos y publicitarios",
+      "Convocatorias del FDC y Ministerio de Cultura",
+      "Contratos con instituciones educativas y culturales",
+      "Venta y distribución de producciones propias",
+      "Patrocinios y auspicios para proyectos",
+      "Servicios de postproducción a terceros"
+    ]
+  }
+];
+
+const canvas = document.getElementById('canvas');
+
+bloques.forEach(b => {
+  const div = document.createElement('div');
+  div.className = `block ${b.key}`;
+  div.style.borderColor = b.color + '55';
+  div.innerHTML = `
+    <h3 style="color:${b.color}">${b.titulo}</h3>
+    <ul>${b.items.map(i => `<li style="color:#cbd5e1">${i}</li>`).join('')}</ul>
+  `;
+  div.addEventListener('mouseenter', () => {
+    div.style.borderColor = b.color;
+    div.style.boxShadow = `0 0 16px ${b.color}44`;
+    div.style.background = b.color + '11';
+  });
+  div.addEventListener('mouseleave', () => {
+    div.style.borderColor = b.color + '55';
+    div.style.boxShadow = 'none';
+    div.style.background = '#1e1e2e';
+  });
+  canvas.appendChild(div);
+});
+</script>
+</body>
+</html>

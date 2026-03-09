@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Análisis DOFA – Altura Visual</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: white; min-height: 100vh; padding: 32px 16px; }
+  h1 { text-align: center; font-size: 26px; font-weight: 800; color: #a78bfa; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 13px; margin: 6px 0 4px; }
+  .hint { text-align: center; color: #475569; font-size: 12px; margin-bottom: 32px; }
+  .labels { display: flex; justify-content: space-around; max-width: 680px; margin: 0 auto 8px; }
+  .label { font-size: 12px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 680px; margin: 0 auto; }
+  .card {
+    background: #1e1e2e; border: 2px solid; border-radius: 16px;
+    padding: 20px 16px; cursor: pointer; text-align: center; transition: all 0.3s;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .icon { font-size: 28px; }
+  .card .letra { font-size: 22px; font-weight: 900; margin-top: 4px; }
+  .card .fname { font-size: 13px; color: #94a3b8; margin-top: 2px; }
+  .card .count { font-size: 11px; margin-top: 8px; }
+
+  .detalle {
+    max-width: 680px; margin: 24px auto 0;
+    background: #1e1e2e; border-radius: 20px; padding: 28px;
+    display: none; border: 2px solid transparent;
+  }
+  .detalle h2 { font-size: 17px; margin-bottom: 6px; }
+  .detalle .tipo-label { font-size: 12px; color: #475569; margin-bottom: 16px; display: block; }
+  .item { background: #0f0f1a; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+  .item .fuente { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; display: inline-block; margin-bottom: 8px; }
+  .item p { font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+
+  footer { text-align: center; color: #475569; font-size: 11px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<h1>ALTURA VISUAL</h1>
+<p class="subtitle">Análisis DOFA – Matriz Estratégica</p>
+<p class="hint">Haz clic en cada cuadrante para ver el detalle</p>
+
+<div class="labels">
+  <span class="label" style="color:#7C3AED">🔵 INTERNO</span>
+  <span class="label" style="color:#F59E0B">🟡 EXTERNO</span>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="detalle" id="detalle"></div>
+<footer>Tuluá, Valle del Cauca, Colombia · Altura Visual</footer>
+
+<script>
+const dofa = {
+  F: {
+    nombre: "Fortalezas", icon: "💪", color: "#7C3AED", bg: "#2e1065", tipo: "Factor Interno",
+    items: [
+      { fuente: "Interno", texto: "Los 3 integrantes tienen alta capacidad de aprendizaje, lo que les permite adquirir habilidades técnicas y creativas rápidamente." },
+      { fuente: "Interno", texto: "Andrea ejerce un liderazgo colaborativo y democrático que favorece la cohesión del equipo y la toma de decisiones acertadas." },
+      { fuente: "Porter – Rivalidad", texto: "El enfoque narrativo regional y el sello visual propio es difícil de replicar por productoras externas sin ese conocimiento cultural." },
+      { fuente: "Interno", texto: "La empresa tiene una visión clara a 5 años, con misión, objetivos y un plan administrativo estructurado desde su inicio." },
+      { fuente: "Porter – Nuevos competidores", texto: "Las alianzas con instituciones culturales y educativas desde el inicio generan reconocimiento y fidelidad que los nuevos competidores tardarán en construir." }
+    ]
+  },
+  D: {
+    nombre: "Debilidades", icon: "⬇️", color: "#F43F5E", bg: "#4c0519", tipo: "Factor Interno",
+    items: [
+      { fuente: "Interno", texto: "El equipo no cuenta con experiencia previa ni portafolio de proyectos, lo que reduce la credibilidad ante clientes potenciales." },
+      { fuente: "Porter – Clientes", texto: "La falta de portafolio otorga alto poder de negociación a los clientes, quienes pueden exigir precios bajos o condiciones difíciles." },
+      { fuente: "Interno", texto: "Los 3 integrantes tienen conocimientos técnicos limitados en producción y edición audiovisual al momento de iniciar." },
+      { fuente: "Porter – Proveedores", texto: "La dependencia de equipos prestados o de bajo costo puede limitar la calidad técnica de las primeras producciones." },
+      { fuente: "Interno", texto: "Al ser una empresa nueva, no cuenta con capital propio ni fuentes de financiamiento establecidas para invertir en equipos profesionales." }
+    ]
+  },
+  O: {
+    nombre: "Oportunidades", icon: "⬆️", color: "#10B981", bg: "#064e3b", tipo: "Factor Externo",
+    items: [
+      { fuente: "PESTEL – Político", texto: "El Fondo para el Desarrollo Cinematográfico (FDC) y las convocatorias del Ministerio de Cultura financian proyectos audiovisuales nacionales." },
+      { fuente: "PESTEL – Legal", texto: "La Ley de Cine colombiana (Ley 814 de 2003) ofrece beneficios tributarios para empresas del sector audiovisual formalmente constituidas." },
+      { fuente: "PESTEL – Social", texto: "El creciente orgullo por la identidad cultural del suroccidente colombiano genera demanda de contenidos que cuenten historias locales y regionales." },
+      { fuente: "PESTEL – Tecnológico", texto: "La IA aplicada a edición y posproducción, junto con software gratuito, permite producir contenido de calidad con bajo presupuesto." },
+      { fuente: "Porter – Rivalidad", texto: "El mercado audiovisual local en Tuluá es emergente, lo que permite a Altura Visual posicionarse como referente regional antes de que lleguen más competidores." },
+      { fuente: "PESTEL – Social", texto: "La comunidad universitaria de Tuluá representa un público activo y aliado potencial para apoyar y difundir las producciones." }
+    ]
+  },
+  A: {
+    nombre: "Amenazas", icon: "⚠️", color: "#F59E0B", bg: "#451a03", tipo: "Factor Externo",
+    items: [
+      { fuente: "Porter – Sustitutos", texto: "Las herramientas de IA para generación de video (Sora, Runway) permiten crear contenido sin contratar una productora profesional." },
+      { fuente: "Porter – Nuevos competidores", texto: "Las barreras de entrada al sector audiovisual son bajas, facilitando que estudiantes o freelancers entren al mercado rápidamente." },
+      { fuente: "PESTEL – Económico", texto: "El alto costo de equipos audiovisuales profesionales y la inflación pueden limitar la capacidad de inversión y crecimiento de la productora." },
+      { fuente: "PESTEL – Político", texto: "La inestabilidad política puede afectar la continuidad de políticas de apoyo al sector cultural y el acceso a financiamiento público." },
+      { fuente: "Porter – Rivalidad", texto: "Las productoras consolidadas de Cali y Bogotá con mayor presupuesto y experiencia pueden captar proyectos regionales." },
+      { fuente: "PESTEL – Social", texto: "La preferencia del público por contenido de grandes plataformas internacionales puede reducir el interés en producciones locales emergentes." }
+    ]
+  }
+};
+
+const orden = ["F", "D", "O", "A"];
+let activo = null;
+const grid = document.getElementById('grid');
+const detalle = document.getElementById('detalle');
+
+orden.forEach(key => {
+  const d = dofa[key];
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.id = 'card-' + key;
+  div.style.borderColor = d.color + '44';
+  div.innerHTML = `
+    <div class="icon">${d.icon}</div>
+    <div class="letra" style="color:${d.color}">${key}</div>
+    <div class="fname">${d.nombre}</div>
+    <div class="count" style="color:${d.color}99">${d.items.length} factores</div>
+  `;
+  div.addEventListener('click', () => {
+    if (activo === key) {
+      activo = null;
+      detalle.style.display = 'none';
+      resetCard(key);
+      return;
+    }
+    if (activo) resetCard(activo);
+    activo = key;
+    div.style.background = d.bg;
+    div.style.borderColor = d.color;
+    div.style.boxShadow = `0 0 20px ${d.color}44`;
+
+    detalle.style.display = 'block';
+    detalle.style.borderColor = d.color + '44';
+    detalle.innerHTML = `
+      <h2 style="color:${d.color}">${d.icon} ${key} – ${d.nombre}</h2>
+      <span class="tipo-label">${d.tipo}</span>
+      ${d.items.map(item => `
+        <div class="item" style="border:1px solid ${d.color}33">
+          <span class="fuente" style="background:${d.color}22;color:${d.color}">${item.fuente}</span>
+          <p>${item.texto}</p>
+        </div>
+      `).join('')}
+    `;
+  });
+  grid.appendChild(div);
+});
+
+function resetCard(key) {
+  const d = dofa[key];
+  const card = document.getElementById('card-' + key);
+  card.style.background = '#1e1e2e';
+  card.style.borderColor = d.color + '44';
+  card.style.boxShadow = 'none';
+}
+</script>
+</body>
+</html>

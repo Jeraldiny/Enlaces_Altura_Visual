@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Organigrama – Altura Visual</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: white; min-height: 100vh; padding: 32px 16px; }
+  h1 { text-align: center; font-size: 26px; font-weight: 800; color: #a78bfa; }
+  .subtitle { text-align: center; color: #94a3b8; font-size: 13px; margin: 6px 0 4px; }
+  .hint { text-align: center; color: #475569; font-size: 12px; margin-bottom: 32px; }
+
+  .tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  .card {
+    border-radius: 16px; padding: 20px 24px; width: 220px;
+    cursor: pointer; text-align: center; border: 2px solid;
+    background: #1e1e2e; transition: all 0.3s;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .icon { font-size: 32px; }
+  .card .nombre { font-weight: 800; font-size: 18px; margin-top: 6px; }
+  .card .cargo { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .card .toggle { font-size: 11px; color: #64748b; margin-top: 10px; }
+  .card ul { margin-top: 14px; padding-left: 16px; color: #cbd5e1; font-size: 12px; line-height: 1.8; text-align: left; }
+
+  .line-v { width: 2px; height: 40px; }
+  .line-h-wrap { display: flex; justify-content: center; }
+  .line-h { height: 2px; width: 340px; position: relative; }
+  .dot { position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; }
+  .dot-left { left: 0; }
+  .dot-right { right: 0; }
+  .lines-down { display: flex; justify-content: center; gap: 280px; }
+  .line-v-sub { width: 2px; height: 32px; }
+  .sub-row { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+
+  footer { text-align: center; color: #475569; font-size: 11px; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<h1>ALTURA VISUAL</h1>
+<p class="subtitle">Organigrama Institucional</p>
+<p class="hint">Haz clic en cada tarjeta para ver las funciones</p>
+
+<div class="tree">
+  <!-- Directora -->
+  <div class="card" id="card-andrea" style="border-color:#7C3AED44"
+    onclick="toggle('andrea', '#7C3AED')">
+    <div class="icon">👑</div>
+    <div class="nombre" style="color:#7C3AED">Andrea</div>
+    <div class="cargo">Directora General</div>
+    <ul id="lista-andrea" style="display:none">
+      <li>Liderazgo y coordinación del equipo</li>
+      <li>Gestión de alianzas y relaciones externas</li>
+      <li>Decisiones administrativas y financieras</li>
+      <li>Supervisión general de proyectos</li>
+    </ul>
+    <div class="toggle" id="toggle-andrea">▼ ver funciones</div>
+  </div>
+
+  <!-- Línea vertical -->
+  <div class="line-v" style="background:#7C3AED"></div>
+
+  <!-- Línea horizontal -->
+  <div class="line-h-wrap">
+    <div class="line-h" style="background:#7C3AED">
+      <div class="dot dot-left" style="background:#0EA5E9"></div>
+      <div class="dot dot-right" style="background:#10B981"></div>
+    </div>
+  </div>
+
+  <!-- Líneas hacia abajo -->
+  <div class="lines-down">
+    <div class="line-v-sub" style="background:#0EA5E9"></div>
+    <div class="line-v-sub" style="background:#10B981"></div>
+  </div>
+
+  <!-- Subdirectores -->
+  <div class="sub-row">
+    <div class="card" id="card-jeral" style="border-color:#0EA5E944"
+      onclick="toggle('jeral', '#0EA5E9')">
+      <div class="icon">🎨</div>
+      <div class="nombre" style="color:#0EA5E9">Jeral</div>
+      <div class="cargo">Director Creativo</div>
+      <ul id="lista-jeral" style="display:none">
+        <li>Desarrollo de guiones e ideas</li>
+        <li>Dirección narrativa y estilo visual</li>
+        <li>Conceptualización de proyectos</li>
+        <li>Capacitación en técnicas audiovisuales</li>
+      </ul>
+      <div class="toggle" id="toggle-jeral">▼ ver funciones</div>
+    </div>
+
+    <div class="card" id="card-diego" style="border-color:#10B98144"
+      onclick="toggle('diego', '#10B981')">
+      <div class="icon">🎬</div>
+      <div class="nombre" style="color:#10B981">Diego</div>
+      <div class="cargo">Director Técnico</div>
+      <ul id="lista-diego" style="display:none">
+        <li>Manejo de cámara y equipos</li>
+        <li>Edición y postproducción</li>
+        <li>Logística en rodajes</li>
+        <li>Implementación de herramientas técnicas</li>
+      </ul>
+      <div class="toggle" id="toggle-diego">▼ ver funciones</div>
+    </div>
+  </div>
+</div>
+
+<footer>Tuluá, Valle del Cauca, Colombia · Altura Visual</footer>
+
+<script>
+function toggle(id, color) {
+  const lista = document.getElementById('lista-' + id);
+  const toggle = document.getElementById('toggle-' + id);
+  const card = document.getElementById('card-' + id);
+  const open = lista.style.display === 'none';
+  lista.style.display = open ? 'block' : 'none';
+  toggle.textContent = open ? '▲ ocultar' : '▼ ver funciones';
+  card.style.borderColor = open ? color : color + '44';
+  card.style.boxShadow = open ? `0 0 20px ${color}66` : 'none';
+  card.style.background = open ? color + '22' : '#1e1e2e';
+}
+</script>
+</body>
+</html>
